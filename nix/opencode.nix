@@ -80,12 +80,16 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     writableTmpDirAsHomeHook
   ];
   doInstallCheck = true;
-  versionCheckKeepEnvironment = [ "HOME" "OPENCODE_DISABLE_MODELS_FETCH" ];
+  versionCheckKeepEnvironment = [
+    "HOME"
+    "OPENCODE_DISABLE_MODELS_FETCH"
+  ];
   versionCheckProgramArg = "--version";
 
   passthru = {
     jsonschema = "${placeholder "out"}/share/opencode/schema.json";
-  };
+  }
+  // (callPackage ./lib.nix { opencode = finalAttrs.finalPackage; });
 
   meta = {
     description = "The open source coding agent";
